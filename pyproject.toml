@@ -1,0 +1,4 @@
+# Configuração do Robocop 9 (robocop check e robocop format)
+[tool.robocop.format]
+# Mantém uma linha em branco entre os testes de uma tabela com Test Template, para facilitar a leitura
+configure = ["NormalizeNewLines.separate_templated_tests=True"]

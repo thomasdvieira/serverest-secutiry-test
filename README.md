@@ -72,7 +72,7 @@ robot -V environments/local.py -d results -i api2 tests
 | SEG-05 | Listagem de usuários não expõe senha | API3 | **Falha: achado real**, `GET /usuarios` devolve `password` |
 | SEG-06 | Cabeçalhos de segurança presentes | API8 | Passa na porta 3000, **falha** na 3001 (`--nosec`) |
 | SEG-07 | Usuário sem token não se promove a administrador | API5 e API1 | **Falha: achado real**, `PUT /usuarios/{id}` aceita sem token |
-| SEG-10 a 15 | Login recusa payloads de `data/payloads_login.csv` (DataDriver) | Entrada | Passam: 400 |
+| SEG-10 a 15 | Login recusa payloads de injeção, XSS e caminho de arquivo (tabela com `Test Template`) | Entrada | Passam: 400 |
 
 Os testes com a tag `achado` falham de propósito. Um teste de segurança que falha é um **defeito a registrar**, com a
 requisição, a resposta e a categoria OWASP como evidência.
@@ -88,8 +88,6 @@ serverest-security-test/
 ├── environments/                 Um arquivo de variáveis por ambiente, passado com -V
 │   ├── local.py
 │   └── nosec.py
-├── data/
-│   └── payloads_login.csv        Payloads de validação de entrada (DataDriver)
 ├── resources/
 │   ├── base.resource             Bibliotecas, BASE_URL e a sessão "serverest"
 │   ├── data/massa.resource       Usuários e produtos únicos com FakerLibrary
@@ -99,7 +97,7 @@ serverest-security-test/
 │       └── produtos.resource
 └── tests/seguranca/
     ├── api_seguranca.robot       SEG-01 a SEG-07
-    └── validacao_entrada.robot   SEG-10 a SEG-15, orientado a dados
+    └── validacao_entrada.robot   SEG-10 a SEG-15, tabela com Test Template
 ```
 
 As mesmas regras dos módulos anteriores: endpoints só em `resources/services` (como os localizadores só em
