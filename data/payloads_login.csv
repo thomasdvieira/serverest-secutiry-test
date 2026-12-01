@@ -1,0 +1,7 @@
+*** Test Cases ***,${email},[Tags],[Documentation]
+Injeção SQL clássica,' OR '1'='1,seg-10,Tenta transformar a consulta em sempre verdadeira
+Injeção SQL com comentário,admin@qa.com'--,seg-11,Tenta comentar o resto da consulta
+Script no e-mail,<script>alert(1)</script>@qa.com,seg-12,XSS armazenado se o valor voltar para uma tela
+Operador NoSQL em texto,"{""$gt"": """"}",seg-13,Operador do MongoDB enviado como texto
+Caminho de arquivo,../../etc/passwd,seg-14,Tentativa de navegar pelo sistema de arquivos
+E-mail vazio,,seg-15,Campo obrigatório vazio

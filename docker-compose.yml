@@ -1,0 +1,19 @@
+# ServeRest local para os testes de segurança do encontro 3.
+#   docker compose up -d                      -> ServeRest normal, porta 3000
+#   docker compose --profile nosec up -d      -> também sobe a versão sem proteções, porta 3001
+services:
+  serverest:
+    image: paulogoncalvesbh/serverest:latest
+    platform: linux/amd64 # a imagem só existe para amd64; no Mac com chip Apple roda emulada
+    ports:
+      - "3000:3000"
+
+  # Mesma ServeRest com --nosec: sem os cabeçalhos de segurança e com X-Powered-By.
+  # Serve para provar que o teste de cabeçalhos falha quando deve.
+  serverest-nosec:
+    image: paulogoncalvesbh/serverest:latest
+    platform: linux/amd64
+    command: ["--nosec"]
+    profiles: ["nosec"]
+    ports:
+      - "3001:3000"
